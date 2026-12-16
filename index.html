@@ -5,79 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Linhares · Dados das empresas</title>
 <style>
-:root{--bg:#f2f4f9;--surface:#fff;--ink:#0e2049;--muted:#56658a;--line:#dde3ef;--accent:#a96a22;--gold:#d39750;--navy:#132755;
---ok-bg:#d9f0e2;--ok-fg:#13603a;--warn:#b42318;--soft:#f5f7fc;--bar-bg:#fff0c9;--bar-fg:#7a5400;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0a1430;--surface:#112551;--ink:#eef1f8;--muted:#9fb0d3;--line:#25386b;--accent:#ffc78a;
---ok-bg:#16442f;--ok-fg:#8fe0b3;--warn:#ff9d8f;--soft:#0d1c40;--bar-bg:#4a3a10;--bar-fg:#ffd98a;color-scheme:dark}}
+:root{--bg:#f3f5fa;--surface:#fff;--ink:#0e2049;--muted:#5a678a;--line:#e1e6f0;--accent:#a96a22;--gold:#d39750;--navy:#132755;--soft:#f6f8fc;
+--ok-bg:#dcf2e5;--ok-fg:#13603a;--warn:#b42318;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1430;--surface:#112551;--ink:#eef1f8;--muted:#9fb0d3;--line:#26396d;--accent:#ffc78a;--soft:#0e1e45;
+--ok-bg:#16442f;--ok-fg:#8fe0b3;--warn:#ff9d8f;color-scheme:dark}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Outfit,"Segoe UI",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Outfit,"Segoe UI",system-ui,sans-serif}
 header{background:linear-gradient(120deg,#0e2049,#1a3164);color:#fff;padding:10px clamp(16px,4vw,40px)}
-.hd{max-width:1560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hd{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .hd img{height:44px;width:auto;display:block;max-width:100%}
 .hd .ct{color:#ffc78a;font-weight:500}
-main{max-width:1560px;margin:0 auto;padding:14px clamp(10px,2.5vw,32px) 12px}
-h1{font-size:clamp(22px,3.5vw,30px);font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
-.sub{color:var(--muted);margin:0 0 12px;font-size:14px}
-kbd{font:600 11px/1 Consolas,"Courier New",monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px;background:var(--surface);color:var(--ink)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-.tools input[type=search]{flex:1 1 260px;max-width:380px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
-.chip,.btn{font:500 13px Outfit,"Segoe UI",sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#ffc78a}
-.chip small{opacity:.7}
-.btn{border-radius:10px}
+main{max-width:1280px;margin:0 auto;padding:18px clamp(10px,2.5vw,32px) 14px}
+h1{font-size:clamp(22px,3vw,28px);font-weight:600;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tools input,.tools select{font:inherit;font-size:14.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.tools input{flex:1 1 280px;max-width:440px}
+.tools select{min-width:240px;cursor:pointer}
+.btn{font:500 14px Outfit,"Segoe UI",sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--gold)}
 .btn.pri{background:var(--navy);color:#ffc78a;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){.btn.pri{background:#ffc78a;color:#0e2049;border-color:#ffc78a}}
 .btn.dng{color:var(--warn)}
 #addCo{margin-left:auto}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.wrap{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:calc(100vh - 230px);min-height:260px}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:max-content}
-th,td{text-align:left;padding:7px 10px;font-size:13.5px;border-bottom:1px solid var(--line)}
-thead th{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;font-size:12px;font-weight:500;letter-spacing:.02em;padding:11px 10px}
-tr.gr td{background:var(--bg);color:var(--accent);font-weight:600;font-size:13px;padding:6px 14px}
-td.nm{font-weight:600}
-button.co{font:600 13.5px Outfit,"Segoe UI",sans-serif;color:var(--ink);background:none;border:0;border-radius:6px;padding:3px 6px;margin:-3px -6px;cursor:pointer;text-align:left;display:inline-flex;gap:8px;align-items:center}
-button.co::after{content:"⧉";font-weight:400;opacity:.35}
-button.co:hover{color:var(--accent)}button.co:hover::after{opacity:1}
-tr.sel td{background:var(--soft)}tr.sel button.co{color:var(--accent)}
-td.cp{cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* tabela */
+.wrap{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:calc(100vh - 250px);min-height:260px}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th,td{text-align:left;padding:9px 14px;font-size:14px;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;font-size:12.5px;font-weight:500}
+tr.gr td{background:var(--soft);color:var(--accent);font-weight:600;font-size:13px;padding:7px 14px}
+tr.gr span{color:var(--muted);font-weight:400}
+button.co{font:600 14px Outfit,"Segoe UI",sans-serif;color:var(--ink);background:none;border:0;padding:2px 0;cursor:pointer;text-align:left}
+button.co::after{content:" ›";color:var(--muted)}
+button.co:hover{color:var(--accent);text-decoration:underline}
+tr.sel td{background:var(--soft)}
+td.cp{cursor:copy;font-variant-numeric:tabular-nums}
 td.cp:hover{background:var(--soft);box-shadow:inset 0 0 0 1px var(--gold)}
 td.ok,td.ok:hover{background:var(--ok-bg);color:var(--ok-fg)}
-td.em{color:var(--muted);opacity:.6}
-td.pw{letter-spacing:.12em}
-.empty{padding:34px 20px;text-align:center;color:var(--muted)}
-.empty p{margin:0 0 8px}
-.ea{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-/* popup de cópia rápida */
-#pop{position:fixed;z-index:30;width:min(400px,calc(100vw - 16px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(5,12,35,.38);padding:12px;display:grid;gap:8px}
-#pop[hidden]{display:none}
+td.em{color:var(--muted);opacity:.5}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.empty p{margin:0 0 12px}
+/* cartão da empresa */
+#pop{position:fixed;z-index:30;width:min(460px,calc(100vw - 16px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(5,12,35,.38);padding:14px;display:grid;gap:10px}
 .ph{display:flex;align-items:flex-start;gap:8px}
 .ph>div{flex:1;min-width:0}
-.ph h2{font-size:16px;margin:0;line-height:1.25;overflow-wrap:anywhere}
-.ph .g{font-size:12px;color:var(--accent);font-weight:500}
-.x{border:0;background:none;color:var(--muted);font-size:17px;line-height:1;cursor:pointer;border-radius:6px;padding:4px 7px}
+.ph h2{font-size:17px;margin:0;line-height:1.25;overflow-wrap:anywhere}
+.ph .g{font-size:12.5px;color:var(--accent)}
+.x{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;border-radius:6px;padding:4px 8px}
 .x:hover{background:var(--soft);color:var(--ink)}
-.fl{display:grid;gap:2px}
-.fr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px}
-.fv{display:grid;grid-template-columns:20px 104px 1fr;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;font-size:14px;color:var(--ink);background:none;border:1px solid transparent;border-radius:8px;padding:5px 8px;cursor:pointer}
-.fv:hover,.fv:focus-visible{background:var(--soft);border-color:var(--line)}
-.fv .n{font:600 11px/16px Consolas,"Courier New",monospace;color:var(--muted);border:1px solid var(--line);border-radius:4px;text-align:center}
-.fv .l{color:var(--muted);font-size:12.5px}
+.fl{display:grid;border-top:1px solid var(--line)}
+.fr{display:grid;grid-template-columns:1fr 78px;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.fr .ax{justify-self:start}
+.fv{display:grid;grid-template-columns:118px 1fr auto;align-items:center;gap:10px;min-width:0;text-align:left;font:inherit;font-size:14px;color:var(--ink);background:none;border:0;border-radius:8px;padding:8px 6px;cursor:copy}
+.fv:hover,.fv:focus-visible{background:var(--soft)}
+.fv .l{color:var(--muted);font-size:13px}
 .fv .val{font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.fv[disabled]{cursor:default}.fv[disabled] .val,.fv[disabled] .l{opacity:.5}
-.fv[disabled]:hover{background:none;border-color:transparent}
-.fv.pw .val{letter-spacing:.08em}
-.fv.ok,.fv.ok:hover{background:var(--ok-bg);border-color:transparent;color:var(--ok-fg)}
-.fv.ok .l{color:var(--ok-fg)}
+.fv .cta{font-size:12px;color:var(--accent);font-weight:500}
+.fv[disabled]{cursor:default}.fv[disabled] .val{color:var(--muted);font-weight:400;opacity:.6}
+.fv[disabled]:hover{background:none}
+.fv.ok,.fv.ok:hover{background:var(--ok-bg);color:var(--ok-fg)}
+.fv.ok .l,.fv.ok .cta{color:var(--ok-fg)}
 .ax{font:500 11.5px Outfit,"Segoe UI",sans-serif;color:var(--muted);background:none;border:1px solid var(--line);border-radius:7px;padding:3px 7px;cursor:pointer;white-space:nowrap}
 .ax:hover{color:var(--accent);border-color:var(--gold)}
-.pf{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
-.pf .btn kbd{background:transparent;color:inherit;border-color:currentColor;opacity:.75}
-.hint{font-size:11.5px;color:var(--muted);line-height:1.6}
+.pf{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--muted)}
 /* rodapé */
-.foot{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:var(--muted);font-size:12px}
-.ver{margin-left:auto}
-/* diálogo */
+.foot{margin:10px 0 0;color:var(--muted);font-size:12px;text-align:right}
+/* janela de cadastro */
 #dlg{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:20px;max-width:560px;width:92vw;max-height:90vh;overflow:auto;font-family:Outfit,"Segoe UI",sans-serif}
 #dlg::backdrop{background:rgba(5,12,35,.65)}
 #dlg h2{margin:0 0 12px;font-size:18px}
@@ -85,13 +81,11 @@ td.pw{letter-spacing:.12em}
 .dm label{display:grid;gap:4px;font-size:13px}
 .dm input,.dm select{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fh{font-size:11.5px;color:var(--muted);margin-top:-4px}
 .df{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 .df .dng{order:1;margin-right:auto}.df [value=x]{order:2}.df .pri{order:3}
-@media (prefers-color-scheme:dark){.btn.pri{background:#ffc78a;color:#0e2049;border-color:#ffc78a}}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#ffc78a;padding:10px 18px;border-radius:10px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;max-width:90vw;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 #toast.on{opacity:1}
-@media (max-width:640px){.two{grid-template-columns:1fr}#addCo{margin-left:0}.wrap{max-height:none}}
+@media (max-width:640px){.two{grid-template-columns:1fr}#addCo{margin-left:0}.wrap{max-height:none}.tools select{flex:1 1 100%}.fv{grid-template-columns:96px 1fr auto}}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
@@ -102,28 +96,26 @@ td.pw{letter-spacing:.12em}
 </div></header>
 <main>
 <h1>Dados das empresas</h1>
-<p class="sub">Clique no nome da empresa para abrir a cópia rápida, ou clique direto em um dado da tabela. CNPJ, CPF, código de acesso e inscrição são copiados só com os números.</p>
+<p class="sub">Clique em um dado da tabela para copiar. Clique no nome da empresa para ver todos os dados dela. CNPJ, CPF, inscrição e código são copiados só com os números.</p>
 <div class="tools">
-<input type="search" id="q" placeholder="Buscar empresa, CNPJ, CPF, contato…  ( / )" aria-label="Buscar empresa ou documento" autocomplete="off" autofocus>
-<span id="chips" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+<input type="search" id="q" placeholder="Buscar por nome, CNPJ, CPF ou contato" aria-label="Buscar empresa" autocomplete="off" autofocus>
+<select id="grp" aria-label="Mostrar grupo"></select>
 <button class="btn pri" id="addCo">+ Nova empresa</button>
 </div>
 <div class="wrap" id="w"></div>
-<div class="foot">
-<span class="ver">Linhares Contabilidade Inteligente · Dados das empresas · versão 1.5 (16/12/2026)</span>
-</div>
+<p class="foot">Linhares Contabilidade Inteligente · Dados das empresas · versão 1.6 (16/12/2026)</p>
 </main>
 <div id="pop" role="dialog" aria-modal="false" hidden></div>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 const KEY='linhares-dados-v1';
-let tt,popI=-1,popAnchor=null,showPw=false;
-const G={1:"Presumido c/ mov.",2:"Presumido s/ mov.",3:"Simples s/ mov.",4:"Simples serviço",5:"Simples c/ mov.",6:"MEI"};
+let tt,popI=-1,popAnchor=null,gSel=0,q='';
 const GL={1:"Lucro Presumido com movimento",2:"Lucro Presumido sem movimento",3:"Simples Nacional sem movimento",4:"Simples Nacional serviço prestado",5:"Simples Nacional com movimento",6:"MEI (microempreendedor individual)"};
 const GS=[1,2,3,4,5,6];
-// [campo, rótulo, copia só números]
-const FIELDS=[['cnpj','CNPJ',1],['cpf','CPF',1],['cod','Cód. acesso',1],['ie','Inscrição estadual',1],['senha','Senha',0],['contato','Contato',0],['relat','Relat.',0],['envio','Envio',0]];
+// [campo, rótulo, copia só os números, aparece na tabela]
+const FIELDS=[['cnpj','CNPJ',1,1],['cpf','CPF',1,1],['ie','Inscrição estadual',1,1],['cod','Código de acesso',1,1],['contato','Contato',0,1],['relat','Relatório',0,0],['envio','Envio',0,0]];
+const COLS=FIELDS.filter(f=>f[3]);
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
@@ -135,11 +127,12 @@ const sortCos=l=>l.sort((a,b)=>a.g-b.g);
 /* ---- dados ---- */
 // Origem de cada empresa (campo src):
 //   'base' = lista fixa deste arquivo (BASE, abaixo): empresas do Movimento Mensal e dos Word enviados, incluídas pelo Claude
-//   ''     = cadastrada à mão neste navegador (as que vieram do Movimento Mensal nas versões 1.0 a 1.3 também viram '')
+//   ''     = cadastrada à mão neste navegador
 // Cada empresa da BASE tem um id ("cnpj:<números>" ou "nome:<nome>"). Ao abrir uma versão nova do arquivo,
 // as empresas novas da BASE entram, as alteradas são atualizadas e as retiradas da BASE saem da lista.
 // Uma empresa da BASE excluída por alguém neste navegador não volta.
-const BASE=[{"id":"cnpj:11349800000139","name":"RADIO ASA BRANCA","g":1,"cnpj":"11.349.800/0001-39","cpf":"752.601.604-10","ie":"1064931-08","senha":"123456","relat":"EMAIL","envio":"FINANCEIRO RADIO"},{"id":"cnpj:31533130000113","name":"JOAO ALCIDES","g":1,"cnpj":"31.533.130/0001-13","cpf":"371.202.204-20","ie":"0793248-00","senha":"Joao2026!","contato":"JOAO ALCIDES","relat":"ZAP","envio":"JOAO ALCIDES"},{"id":"cnpj:57401061000188","name":"RIBEIRO CONSTR","g":1,"cnpj":"57.401.061/0001-88","cpf":"087.750.124-64","ie":"ISENTO","senha":"12345"},{"id":"cnpj:55978385000158","name":"JL PETROLEO","g":1,"cnpj":"55.978.385/0001-58","ie":"1184557-02","contato":"SERGIO","envio":"SERGIO"},{"id":"cnpj:06336111000150","name":"SALGUEIRO PETROLEO","g":1,"cnpj":"06.336.111/0001-50","cpf":"145.803.304-04","ie":"0318437-43","contato":"CICERO MOURA","relat":"EMAIL","envio":"EMAIL POSTO GIRADOR"},{"id":"cnpj:35446525000130","name":"AMUSA","g":2,"cnpj":"35.446.525/0001-30","ie":"1077657-56","contato":"AMUSA","relat":"ZAP","envio":"AMUSA"},{"id":"cnpj:44730220000146","name":"H R CORRETORA","g":2,"cnpj":"44.730.220/0001-46","cpf":"008.544.513-40","senha":"258454"},{"id":"cnpj:11879277000152","name":"JOSÉ REGIVALDO","g":2,"cnpj":"11.879.277/0001-52","cpf":"418.678.824-34","cod":"142.379.844.892","ie":"0182056-74","contato":"VAL"},{"id":"cnpj:50834111000171","name":"L A DELICATESSEN SERRA","g":3,"cnpj":"50.834.111/0001-71","cpf":"103.862.104-62","ie":"1108770-63","contato":"LUCAS","envio":"ZAP LUCAS"},{"id":"cnpj:38078314000260","name":"PARENTE ALENCAR FILIAL","g":3,"cnpj":"38.078.314/0002-60","cpf":"094.095.254-89","ie":"ISENTO","contato":"EURICO","envio":"ZAP EURICO"},{"id":"cnpj:61508900000139","name":"SOMAR DESENVOLVIMENTO","g":3,"cnpj":"61.508.900/0001-39","cpf":"446.437.804-87","cod":"680.586.335.402","contato":"DR. RAFAEL","envio":"DR RAFAEL"},{"id":"cnpj:51791700000182","name":"BEATRIZ TORRES","g":4,"cnpj":"51.791.700/0001-82","cpf":"116.217.994-50","cod":"998.727.813.297","ie":"ISENTO","senha":"ELA DIZ O VALOR","contato":"BEATRIZ","envio":"ZAP BEATRIZ"},{"id":"cnpj:19922377000126","name":"DANILO VERAS","g":4,"cnpj":"19.922.377/0001-26","cpf":"078.131.344-94","cod":"013.408.524.769","ie":"ISENTO","senha":"480642","contato":"ZAP DANILO","relat":"PREF.","envio":"ZAP DANILO","dir":"DANILO PERNAMB"},{"id":"cnpj:38078314000180","name":"PARENTE ALENCAR MATRIZ","g":4,"cnpj":"38.078.314/0001-80","cpf":"094.095.254-89","cod":"917.320.830.302","ie":"ISENTO","senha":"589615","contato":"EURICO","relat":"PREF","envio":"ZAP EURICO"},{"id":"cnpj:40262745000143","name":"RAFAEL LIMA ADVOGADO","g":4,"cnpj":"40.262.745/0001-43","cpf":"093.111.084-05","cod":"806.038.794.584","ie":"ISENTO","senha":"1234","contato":"RAFAEL","envio":"ZAP RAFAEL"},{"id":"cnpj:12805958000139","name":"ZENEIDE LINHARES","g":4,"cnpj":"12.805.958/0001-39","cpf":"446.404.974-72","cod":"891.553.636.859","ie":"ISENTO","senha":"Senhor 15","contato":"ZENEIDE","relat":"PREF"},{"id":"cnpj:05763965000150","name":"AGRO LUIZA","g":5,"cnpj":"05.763.965/0001-50","cpf":"387.847.504-72","cod":"843.401.434.121","ie":"0303367-83","contato":"SILVERO","relat":"EMAIL","envio":"ZAP SILVERO"},{"id":"cnpj:37467165000188","name":"AUCLEBYO MATIAS","g":5,"cnpj":"37.467.165/0001-88","cpf":"097.860.724-48","cod":"835.912.721.180","ie":"0892546-19","contato":"AUCLEBYO","envio":"ZAP RENATA"},{"id":"cnpj:10824224000171","name":"DURVALINO","g":5,"cnpj":"10.824.224/0001-71","cpf":"986.070.736-72","cod":"78.444.305.606","ie":"0379744-91","contato":"DURVALINO","relat":"WILLIA","envio":"ZAP DURVALINO"},{"id":"cnpj:01770138000132","name":"EUDETE PARENTE","g":5,"cnpj":"01.770.138/0001-32","cpf":"446.476.034-15","cod":"086.738.239.508","ie":"0233427-57","contato":"EUDETE","relat":"EMAIL","envio":"PROTOCOLO"},{"id":"cnpj:13742233000101","name":"FRANCISCO ASSIS SOBRIN","g":5,"cnpj":"13.742.233/0001-01","cpf":"895.705.104-04","cod":"067.654.930.073","ie":"0443025-50","contato":"LUCAS VINICIUS","relat":"GDOORWEB","envio":"ZAP LUCAS","dir":"FRANCISCO ASSIS SOBRINHO"},{"id":"cnpj:29472758000104","name":"INTIMUS","g":5,"cnpj":"29.472.758/0001-04","cpf":"843.863.554-72","cod":"580.095.148.681","ie":"0754322-00","contato":"IVANDETE","relat":"EMAIL","envio":"ZAP INTIMUS"},{"id":"cnpj:03791827000159","name":"IVANDETE","g":5,"cnpj":"03.791.827/0001-59","cpf":"843.863.554-72","cod":"142.379.235.292","ie":"0270335-11","contato":"IVANDETE","relat":"EMAIL","envio":"IVANDETE"},{"id":"cnpj:52150001000116","name":"LIVIA MARIA PODOLOGA","g":5,"cnpj":"52.150.001/0001-16","cpf":"080.043.184-79","cod":"411.482.582.745","ie":"1128951-15","senha":"1234","envio":"ZAP LIVIA MARIA","dir":"LIVIA MARIA"},{"id":"cnpj:46363551000110","name":"L.A DELICATESSEN","g":5,"cnpj":"46.363.551/0001-10","cpf":"103.862.104-62","cod":"195.523.710.806","ie":"1038511-86","contato":"LUCAS","relat":"GDOORWEB","envio":"ZAP LUCAS"},{"id":"cnpj:02414124000149","name":"MARIA DE F ARAÚJO","g":5,"cnpj":"02.414.124/0001-49","cpf":"356.104.504-97","cod":"445.543.178.948","ie":"0245433-57","senha":"1234","contato":"PAP. MOURA","relat":"EMAIL","envio":"EMAIL"},{"id":"cnpj:03455980000105","name":"MARINALVA","g":5,"cnpj":"03.455.980/0001-05","cpf":"535.739.434-20","cod":"693.066.282.664","ie":"0264444-45","senha":"488588","contato":"MARINALVA","relat":"JACKSON","envio":"ZAP MARINALVA"},{"id":"cnpj:00470742000180","name":"ODON ALENCAR","g":5,"cnpj":"00.470.742/0001-80","cpf":"310.899.334-87","cod":"623.255.529.377","ie":"0127559-31","contato":"DAO","envio":"EMAIL","dir":"ODON"},{"id":"cnpj:00470742000261","name":"ODON DEPOSITO","g":5,"cnpj":"00.470.742/0002-61","cpf":"310.899.334-87","cod":"623.255.529.377","ie":"0780152-19","contato":"DAO","envio":"EMAIL"},{"id":"cnpj:35006617000107","name":"RAFAEL ALENCAR HAV.","g":5,"cnpj":"35.006.617/0001-07","cpf":"058.641.824-51","cod":"906.529.166.168","ie":"0851987-06","contato":"RAFAEL","relat":"EMAIL","envio":"PROTOCOLO","dir":"RAFAEL ALENCAR – HAV"},{"id":"cnpj:64481512000108","name":"ROTTA ELETRICA","g":5,"cnpj":"64.481.512/0001-08","cpf":"078.131.344-94","ie":"1305421-05","contato":"DANILO","envio":"ZAP DANILO"},{"id":"cnpj:08282897000103","name":"ROMA RORIZ MATRIZ","g":5,"cnpj":"08.282.897/0001-03","cpf":"865.645.954-68","cod":"578.405.395.085","ie":"0344625-54","contato":"MARCELE","relat":"WILLIAM","envio":"PROTOCOLO"},{"id":"cnpj:08282897000286","name":"ROMA RORIZ FLORESTA","g":5,"cnpj":"08.282.897/0002-86","cpf":"865.645.954-68","cod":"578.405.395.085","ie":"0531283-38","contato":"MARCELE","relat":"WILLIAM","envio":"PROTOCOLO"},{"id":"cnpj:67205972000193","name":"TD MINERAÇAO","g":5,"cnpj":"67.205.972/0001-93","cpf":"332.894.174-68","ie":"1347542-80","contato":"THALES","envio":"ZAP THALES","dir":"TD MINERAÇÃO"},{"id":"cnpj:59389271000123","name":"SAMUEL JOSE DA SILVA","g":5,"cnpj":"59.389.271/0001-23","cpf":"143.365.014-24","cod":"966.278.213.892","ie":"1228375-41","senha":"LO: 40039 SE: 123456","contato":"GEYSLLA / SAMUEL","envio":"ZAP GEYSLLA"},{"id":"cnpj:17457127000137","name":"AURICELIA COELHO - MEI","g":6,"cnpj":"17.457.127/0001-37","cpf":"068.800.634-54","ie":"0515669-66","contato":"CICERO COELHO","relat":"MEI","envio":"CICERO COELHO"},{"id":"cnpj:36724899000132","name":"MARIA APARECIDA – MEI","g":6,"cnpj":"36.724.899/0001-32","cpf":"081.830.854-52","ie":"0881481-30","contato":"SUERLANIO","relat":"MEI","envio":"PROTOCOLO"},{"id":"cnpj:31594320000140","name":"MARIA FATIMA MAGA","g":6,"cnpj":"31.594.320/0001-40","cpf":"310.863.064-49","ie":"0794465-90","contato":"FATIMA MAGALAHAES","relat":"MEI","envio":"ZAP"},{"id":"cnpj:14636482000185","name":"M S LINHARES MEI","g":6,"cnpj":"14.636.482/0001-85","cpf":"137.464.804-34","ie":"0468598-96","contato":"SILVANI","relat":"MEI","envio":"PROTOCOLO"},{"id":"cnpj:55245145000144","name":"PATRICIA MAGALHAES - MEI","g":6,"cnpj":"55.245.145/0001-44","cpf":"058.129.884-55","ie":"1174091-46","contato":"SOCORRO","relat":"MEI","envio":"ZAP SOCORRO"},{"id":"cnpj:28200884000147","name":"PATRICIA FERNANDES -MEI","g":6,"cnpj":"28.200.884/0001-47","cpf":"772.257.914-00","ie":"0729023-37","relat":"MEI"},{"id":"cnpj:41726106000154","name":"SUERLÂNIO – MEI","g":6,"cnpj":"41.726.106/0001-54","cpf":"030.279.524-39","ie":"0960142-29","contato":"SUERLANIO","relat":"MEI","envio":"ZAP SUERLANIO"},{"id":"cnpj:37662370000102","name":"TERESA MIX FRIOS","g":6,"cnpj":"37.662.370/0001-02","cpf":"053.754.184-52","ie":"0896171-93","contato":"TERESA ANDRÉA","relat":"MEI","envio":"ZAP TEREZA"},{"id":"cnpj:54560045000140","name":"BEATRIZ LINHARES","g":3,"cnpj":"54.560.045/0001-40","cpf":"059.124.774-79","ie":"ISENTO","contato":"BIA","envio":"ZAP BIA"},{"id":"cnpj:55397686000198","name":"EMANUEL LINHARES","g":3,"cnpj":"55.397.686/0001-98","cpf":"020.532.243-39","ie":"ISENTO","senha":"EMANUELHP  1 a 9","envio":"ZAP EMANUEL"},{"id":"cnpj:48703575000105","name":"JEVERSON RESTAURANTE","g":3,"cnpj":"48.703.575/0001-05","cpf":"095.862.844-09","cod":"166.455.135.461","ie":"1076475-59","senha":"785702","contato":"JEVERSON","envio":"ZAP JEVERSON"},{"id":"cnpj:23212545000167","name":"MARCIANO","g":3,"cnpj":"23.212.545/0001-67","cpf":"009.150.164-43","cod":"023.208.095.756","ie":"0640060-42","contato":"MARCIANO"},{"id":"cnpj:31586880000153","name":"S \u0026 R PRODUÇAO VERDEJA","g":3,"cnpj":"31.586.880/0001-53","ie":"0793052-61"},{"id":"cnpj:46202808000152","name":"ANA PAULA NUTRICIONISTA","g":4,"cnpj":"46.202.808/0001-52","cpf":"068.100.994-25","cod":"917.320.512.608","ie":"ISENTO","senha":"1234","contato":"ANA PAULA","relat":"PREF.","envio":"ZAP ANA PAULA"},{"id":"cnpj:12978909000106","name":"CAVALCANTE RORIZ","g":4,"cnpj":"12.978.909/0001-06","cpf":"087.244.714-61","cod":"130.783.543.446","ie":"ISENTO","senha":"123456","contato":"JULIANA/ADRIAN","relat":"PREF.","envio":"ZAP RORIZ CENTER"},{"id":"cnpj:28722654000148","name":"CARMEANDREIA","g":4,"cnpj":"28.722.654/0001-48","cpf":"013.013.924-64","ie":"0739484-54","senha":"123456"},{"id":"cnpj:46483507000144","name":"D P LED MIDIA LTDA","g":4,"cnpj":"46.483.507/0001-44","cpf":"078.131.344-94","cod":"600.869.963.679","ie":"ISENTO","senha":"437006","contato":"ZAP DP LED","relat":"PREF.","envio":"ZAP DP LED"},{"id":"cnpj:46483507000225","name":"D P LED MIDIA FILIAL","g":4,"cnpj":"46.483.507/0002-25","ie":"ISENTO","senha":"46483","contato":"ZAP DP LED","relat":"PREF.","envio":"ZAP DP LED"},{"id":"cnpj:52506598000199","name":"EDSON R.B","g":4,"cnpj":"52.506.598/0001-99","cpf":"748.146.484-72","cod":"11.129.741.563","senha":"ELE MANDA","contato":"EDSON"},{"id":"cnpj:24463995000195","name":"FERNANDO FERRAZ","g":4,"cnpj":"24.463.995/0001-95","cpf":"042.019.024-47","cod":"604.171.739.331","ie":"ISENTO","senha":"BOLETO","contato":"FERNANDO"},{"id":"cnpj:53459127000130","name":"LUCAS VINICIUS PEREIRA","g":4,"cnpj":"53.459.127/0001-30","cpf":"049.753.113-56","cod":"774.474.165.284","ie":"ISENTO","senha":"LO: 202356 SE:0130","contato":"DR LUCAS","envio":"ZAP DR LUCAS"},{"id":"cnpj:35446905000174","name":"MARIA DO CARMO","g":4,"cnpj":"35.446.905/0001-74","cpf":"018.725.574-14","cod":"696.368.450.240","ie":"ISENTO","senha":"331287","contato":"M. DO CARMO","relat":"PREF.","envio":"ZAP DO CARMO"},{"id":"cnpj:20422060000100","name":"RONIEDSON","g":4,"cnpj":"20.422.060/0001-00","cpf":"008.429.194-06","ie":"0580458-21","senha":"348788","contato":"RONI","relat":"PREF E EMAIL","envio":"ZAP RONI"},{"id":"cnpj:24564759000165","name":"AGROAVICOLA","g":5,"cnpj":"24.564.759/0001-65","cpf":"310.864.204-97","cod":"019.471.783.569","ie":"0159510-57","contato":"CLÉA","relat":"EMAIL","envio":"ZAP CLÉA"},{"id":"cnpj:08923992000130","name":"CICERO MATIAS","g":5,"cnpj":"08.923.992/0001-30","cpf":"055.999.164-99","cod":"076.754.770.715","ie":"0326876-48","contato":"ZAP CLEUDO","relat":"CLEUDO","envio":"ZAP CLEUDO"},{"id":"cnpj:19670438000105","name":"COMPARTILHAR NA REDE","g":5,"cnpj":"19.670.438/0001-05","cpf":"920.944.304-72","cod":"489.588.299.839","ie":"0563925-59"},{"id":"cnpj:58103731000142","name":"DANIELA TURBANO (ANDRE B","g":5,"cnpj":"58.103.731/0001-42","cpf":"129.708.174-97","cod":"345.857.756.507","ie":"1208279-13","contato":"ANDRE BORDADOS"},{"id":"cnpj:20954800000159","name":"DONABELLA","g":5,"cnpj":"20.954.800/0001-59","cpf":"284.907.744-91","cod":"9.737.661.379","ie":"0590024-76","relat":"SOFTCOM","envio":"ZAP NADIA"},{"id":"cnpj:02530264000182","name":"EDMILSON","g":5,"cnpj":"02.530.264/0001-82","cpf":"418.678.904-53","ie":"024755702","contato":"EDMILSON","relat":"WILLIAM","envio":"ZAP EDMILSON"},{"id":"cnpj:11350402000132","name":"FEDS","g":5,"cnpj":"11.350.402/0001-32","cpf":"065.943.104-10","cod":"533.554.321.440","ie":"0070121-10","contato":"SEU CHIQUINHO","relat":"EMAIL","envio":"ZAP INACIA"},{"id":"cnpj:08726247000100","name":"FRANCISCO ALENCAR","g":5,"cnpj":"08.726.247/0001-00","cpf":"039.031.744-67","cod":"144.069.122.430","ie":"0348773-39","contato":"PEDRO","relat":"EMAIL","envio":"ZAP PEDRO"},{"id":"cnpj:21925295000187","name":"HAGEANYA","g":5,"cnpj":"21.925.295/0001-87","cpf":"077.522.874-58","cod":"017.005.744.404","ie":"0612587-50","contato":"GABY MODAS","relat":"GDOORWEB","envio":"EMAIL"},{"id":"cnpj:10274987000196","name":"ISANDRA","g":5,"cnpj":"10.274.987/0001-96","cpf":"046.167.214-67","cod":"294.403.331.717","ie":"0369369-44","contato":"ROSA","relat":"EMAIL","envio":"EMAIL"},{"id":"cnpj:19934466000192","name":"JOAO PAULO VERDEJANTE","g":5,"cnpj":"19.934.466/0001-92","cpf":"066.830.234-84","cod":"405.684.392.377","ie":"0570524-09","contato":"JOAO PAULO"},{"id":"cnpj:45285471000121","name":"LINHARES GAS","g":5,"cnpj":"45.285.471/0001-21","cpf":"212.084.254-04","cod":"046.961.980.385","ie":"1022677-07","contato":"BRAULIO","relat":"EMAIL","envio":"ZAP BRAULIO"},{"id":"cnpj:61547993000100","name":"LINHARES GAS SALGUEIRO","g":5,"cnpj":"61.547.993/0001-00","cpf":"071.796.074-95","ie":"1259164-50","contato":"DIEGO","envio":"ZAP DIEGO"},{"id":"cnpj:28939830000106","name":"RENATO DE SOUSA LIMA","g":5,"cnpj":"28.939.830/0001-06","cpf":"087.717.544-66","cod":"496.192.492.465","ie":"0743993-81","contato":"RENATO","relat":"GDOORWEB","envio":"ZAP RENATO"},{"id":"cnpj:46931988000103","name":"RORIZ \u0026 OLIVEIRA OTICA","g":5,"cnpj":"46.931.988/0001-03","cpf":"587.816.094-34","cod":"774.474.862.699","ie":"1048516-35","contato":"ROLISSON","relat":"WILLIAM","envio":"PROTOCOLO"},{"id":"cnpj:02518958000102","name":"SALGUEIRO CENTER","g":5,"cnpj":"02.518.958/0001-02","cpf":"046.167.214-67","cod":"754.009.639.031","ie":"0247151-58","contato":"ROSA","relat":"EMAIL","envio":"EMAIL"},{"id":"cnpj:58956075000120","name":"TIAGO OLIVEIRA","g":5,"cnpj":"58.956.075/0001-20","cpf":"116.439.334-00","ie":"1222100-77","contato":"TIAGO OLIVEIRA","relat":"EMAIL","envio":"ZAP TIAGO"},{"id":"cnpj:57205667000148","name":"VICTOR ALEXANDRE","g":5,"cnpj":"57.205.667/0001-48","cpf":"094.119.234-29","cod":"536.934.332.963","ie":"1195254-70","contato":"VITOR ALEXANDRE"}]; // EMPRESAS-BASE
+// A senha não faz parte da ferramenta desde a versão 1.6. O nome da pasta (campo dir) fica guardado, sem aparecer.
+const BASE=[{"id":"cnpj:11349800000139","name":"RADIO ASA BRANCA","g":1,"cnpj":"11.349.800/0001-39","cpf":"752.601.604-10","ie":"1064931-08","relat":"EMAIL","envio":"FINANCEIRO RADIO"},{"id":"cnpj:31533130000113","name":"JOAO ALCIDES","g":1,"cnpj":"31.533.130/0001-13","cpf":"371.202.204-20","ie":"0793248-00","contato":"JOAO ALCIDES","relat":"ZAP","envio":"JOAO ALCIDES"},{"id":"cnpj:57401061000188","name":"RIBEIRO CONSTR","g":1,"cnpj":"57.401.061/0001-88","cpf":"087.750.124-64","ie":"ISENTO"},{"id":"cnpj:55978385000158","name":"JL PETROLEO","g":1,"cnpj":"55.978.385/0001-58","ie":"1184557-02","contato":"SERGIO","envio":"SERGIO"},{"id":"cnpj:06336111000150","name":"SALGUEIRO PETROLEO","g":1,"cnpj":"06.336.111/0001-50","cpf":"145.803.304-04","ie":"0318437-43","contato":"CICERO MOURA","relat":"EMAIL","envio":"EMAIL POSTO GIRADOR"},{"id":"cnpj:35446525000130","name":"AMUSA","g":2,"cnpj":"35.446.525/0001-30","ie":"1077657-56","contato":"AMUSA","relat":"ZAP","envio":"AMUSA"},{"id":"cnpj:44730220000146","name":"H R CORRETORA","g":2,"cnpj":"44.730.220/0001-46","cpf":"008.544.513-40"},{"id":"cnpj:11879277000152","name":"JOSÉ REGIVALDO","g":2,"cnpj":"11.879.277/0001-52","cpf":"418.678.824-34","cod":"142.379.844.892","ie":"0182056-74","contato":"VAL"},{"id":"cnpj:50834111000171","name":"L A DELICATESSEN SERRA","g":3,"cnpj":"50.834.111/0001-71","cpf":"103.862.104-62","ie":"1108770-63","contato":"LUCAS","envio":"ZAP LUCAS"},{"id":"cnpj:38078314000260","name":"PARENTE ALENCAR FILIAL","g":3,"cnpj":"38.078.314/0002-60","cpf":"094.095.254-89","ie":"ISENTO","contato":"EURICO","envio":"ZAP EURICO"},{"id":"cnpj:61508900000139","name":"SOMAR DESENVOLVIMENTO","g":3,"cnpj":"61.508.900/0001-39","cpf":"446.437.804-87","cod":"680.586.335.402","contato":"DR. RAFAEL","envio":"DR RAFAEL"},{"id":"cnpj:51791700000182","name":"BEATRIZ TORRES","g":4,"cnpj":"51.791.700/0001-82","cpf":"116.217.994-50","cod":"998.727.813.297","ie":"ISENTO","contato":"BEATRIZ","envio":"ZAP BEATRIZ"},{"id":"cnpj:19922377000126","name":"DANILO VERAS","g":4,"cnpj":"19.922.377/0001-26","cpf":"078.131.344-94","cod":"013.408.524.769","ie":"ISENTO","contato":"ZAP DANILO","relat":"PREF.","envio":"ZAP DANILO","dir":"DANILO PERNAMB"},{"id":"cnpj:38078314000180","name":"PARENTE ALENCAR MATRIZ","g":4,"cnpj":"38.078.314/0001-80","cpf":"094.095.254-89","cod":"917.320.830.302","ie":"ISENTO","contato":"EURICO","relat":"PREF","envio":"ZAP EURICO"},{"id":"cnpj:40262745000143","name":"RAFAEL LIMA ADVOGADO","g":4,"cnpj":"40.262.745/0001-43","cpf":"093.111.084-05","cod":"806.038.794.584","ie":"ISENTO","contato":"RAFAEL","envio":"ZAP RAFAEL"},{"id":"cnpj:12805958000139","name":"ZENEIDE LINHARES","g":4,"cnpj":"12.805.958/0001-39","cpf":"446.404.974-72","cod":"891.553.636.859","ie":"ISENTO","contato":"ZENEIDE","relat":"PREF"},{"id":"cnpj:05763965000150","name":"AGRO LUIZA","g":5,"cnpj":"05.763.965/0001-50","cpf":"387.847.504-72","cod":"843.401.434.121","ie":"0303367-83","contato":"SILVERO","relat":"EMAIL","envio":"ZAP SILVERO"},{"id":"cnpj:37467165000188","name":"AUCLEBYO MATIAS","g":5,"cnpj":"37.467.165/0001-88","cpf":"097.860.724-48","cod":"835.912.721.180","ie":"0892546-19","contato":"AUCLEBYO","envio":"ZAP RENATA"},{"id":"cnpj:10824224000171","name":"DURVALINO","g":5,"cnpj":"10.824.224/0001-71","cpf":"986.070.736-72","cod":"78.444.305.606","ie":"0379744-91","contato":"DURVALINO","relat":"WILLIA","envio":"ZAP DURVALINO"},{"id":"cnpj:01770138000132","name":"EUDETE PARENTE","g":5,"cnpj":"01.770.138/0001-32","cpf":"446.476.034-15","cod":"086.738.239.508","ie":"0233427-57","contato":"EUDETE","relat":"EMAIL","envio":"PROTOCOLO"},{"id":"cnpj:13742233000101","name":"FRANCISCO ASSIS SOBRIN","g":5,"cnpj":"13.742.233/0001-01","cpf":"895.705.104-04","cod":"067.654.930.073","ie":"0443025-50","contato":"LUCAS VINICIUS","relat":"GDOORWEB","envio":"ZAP LUCAS","dir":"FRANCISCO ASSIS SOBRINHO"},{"id":"cnpj:29472758000104","name":"INTIMUS","g":5,"cnpj":"29.472.758/0001-04","cpf":"843.863.554-72","cod":"580.095.148.681","ie":"0754322-00","contato":"IVANDETE","relat":"EMAIL","envio":"ZAP INTIMUS"},{"id":"cnpj:03791827000159","name":"IVANDETE","g":5,"cnpj":"03.791.827/0001-59","cpf":"843.863.554-72","cod":"142.379.235.292","ie":"0270335-11","contato":"IVANDETE","relat":"EMAIL","envio":"IVANDETE"},{"id":"cnpj:52150001000116","name":"LIVIA MARIA PODOLOGA","g":5,"cnpj":"52.150.001/0001-16","cpf":"080.043.184-79","cod":"411.482.582.745","ie":"1128951-15","envio":"ZAP LIVIA MARIA","dir":"LIVIA MARIA"},{"id":"cnpj:46363551000110","name":"L.A DELICATESSEN","g":5,"cnpj":"46.363.551/0001-10","cpf":"103.862.104-62","cod":"195.523.710.806","ie":"1038511-86","contato":"LUCAS","relat":"GDOORWEB","envio":"ZAP LUCAS"},{"id":"cnpj:02414124000149","name":"MARIA DE F ARAÚJO","g":5,"cnpj":"02.414.124/0001-49","cpf":"356.104.504-97","cod":"445.543.178.948","ie":"0245433-57","contato":"PAP. MOURA","relat":"EMAIL","envio":"EMAIL"},{"id":"cnpj:03455980000105","name":"MARINALVA","g":5,"cnpj":"03.455.980/0001-05","cpf":"535.739.434-20","cod":"693.066.282.664","ie":"0264444-45","contato":"MARINALVA","relat":"JACKSON","envio":"ZAP MARINALVA"},{"id":"cnpj:00470742000180","name":"ODON ALENCAR","g":5,"cnpj":"00.470.742/0001-80","cpf":"310.899.334-87","cod":"623.255.529.377","ie":"0127559-31","contato":"DAO","envio":"EMAIL","dir":"ODON"},{"id":"cnpj:00470742000261","name":"ODON DEPOSITO","g":5,"cnpj":"00.470.742/0002-61","cpf":"310.899.334-87","cod":"623.255.529.377","ie":"0780152-19","contato":"DAO","envio":"EMAIL"},{"id":"cnpj:35006617000107","name":"RAFAEL ALENCAR HAV.","g":5,"cnpj":"35.006.617/0001-07","cpf":"058.641.824-51","cod":"906.529.166.168","ie":"0851987-06","contato":"RAFAEL","relat":"EMAIL","envio":"PROTOCOLO","dir":"RAFAEL ALENCAR – HAV"},{"id":"cnpj:64481512000108","name":"ROTTA ELETRICA","g":5,"cnpj":"64.481.512/0001-08","cpf":"078.131.344-94","ie":"1305421-05","contato":"DANILO","envio":"ZAP DANILO"},{"id":"cnpj:08282897000103","name":"ROMA RORIZ MATRIZ","g":5,"cnpj":"08.282.897/0001-03","cpf":"865.645.954-68","cod":"578.405.395.085","ie":"0344625-54","contato":"MARCELE","relat":"WILLIAM","envio":"PROTOCOLO"},{"id":"cnpj:08282897000286","name":"ROMA RORIZ FLORESTA","g":5,"cnpj":"08.282.897/0002-86","cpf":"865.645.954-68","cod":"578.405.395.085","ie":"0531283-38","contato":"MARCELE","relat":"WILLIAM","envio":"PROTOCOLO"},{"id":"cnpj:67205972000193","name":"TD MINERAÇAO","g":5,"cnpj":"67.205.972/0001-93","cpf":"332.894.174-68","ie":"1347542-80","contato":"THALES","envio":"ZAP THALES","dir":"TD MINERAÇÃO"},{"id":"cnpj:59389271000123","name":"SAMUEL JOSE DA SILVA","g":5,"cnpj":"59.389.271/0001-23","cpf":"143.365.014-24","cod":"966.278.213.892","ie":"1228375-41","contato":"GEYSLLA / SAMUEL","envio":"ZAP GEYSLLA"},{"id":"cnpj:17457127000137","name":"AURICELIA COELHO - MEI","g":6,"cnpj":"17.457.127/0001-37","cpf":"068.800.634-54","ie":"0515669-66","contato":"CICERO COELHO","relat":"MEI","envio":"CICERO COELHO"},{"id":"cnpj:36724899000132","name":"MARIA APARECIDA – MEI","g":6,"cnpj":"36.724.899/0001-32","cpf":"081.830.854-52","ie":"0881481-30","contato":"SUERLANIO","relat":"MEI","envio":"PROTOCOLO"},{"id":"cnpj:31594320000140","name":"MARIA FATIMA MAGA","g":6,"cnpj":"31.594.320/0001-40","cpf":"310.863.064-49","ie":"0794465-90","contato":"FATIMA MAGALAHAES","relat":"MEI","envio":"ZAP"},{"id":"cnpj:14636482000185","name":"M S LINHARES MEI","g":6,"cnpj":"14.636.482/0001-85","cpf":"137.464.804-34","ie":"0468598-96","contato":"SILVANI","relat":"MEI","envio":"PROTOCOLO"},{"id":"cnpj:55245145000144","name":"PATRICIA MAGALHAES - MEI","g":6,"cnpj":"55.245.145/0001-44","cpf":"058.129.884-55","ie":"1174091-46","contato":"SOCORRO","relat":"MEI","envio":"ZAP SOCORRO"},{"id":"cnpj:28200884000147","name":"PATRICIA FERNANDES -MEI","g":6,"cnpj":"28.200.884/0001-47","cpf":"772.257.914-00","ie":"0729023-37","relat":"MEI"},{"id":"cnpj:41726106000154","name":"SUERLÂNIO – MEI","g":6,"cnpj":"41.726.106/0001-54","cpf":"030.279.524-39","ie":"0960142-29","contato":"SUERLANIO","relat":"MEI","envio":"ZAP SUERLANIO"},{"id":"cnpj:37662370000102","name":"TERESA MIX FRIOS","g":6,"cnpj":"37.662.370/0001-02","cpf":"053.754.184-52","ie":"0896171-93","contato":"TERESA ANDRÉA","relat":"MEI","envio":"ZAP TEREZA"},{"id":"cnpj:54560045000140","name":"BEATRIZ LINHARES","g":3,"cnpj":"54.560.045/0001-40","cpf":"059.124.774-79","ie":"ISENTO","contato":"BIA","envio":"ZAP BIA"},{"id":"cnpj:55397686000198","name":"EMANUEL LINHARES","g":3,"cnpj":"55.397.686/0001-98","cpf":"020.532.243-39","ie":"ISENTO","envio":"ZAP EMANUEL"},{"id":"cnpj:48703575000105","name":"JEVERSON RESTAURANTE","g":3,"cnpj":"48.703.575/0001-05","cpf":"095.862.844-09","cod":"166.455.135.461","ie":"1076475-59","contato":"JEVERSON","envio":"ZAP JEVERSON"},{"id":"cnpj:23212545000167","name":"MARCIANO","g":3,"cnpj":"23.212.545/0001-67","cpf":"009.150.164-43","cod":"023.208.095.756","ie":"0640060-42","contato":"MARCIANO"},{"id":"cnpj:31586880000153","name":"S \u0026 R PRODUÇAO VERDEJA","g":3,"cnpj":"31.586.880/0001-53","ie":"0793052-61"},{"id":"cnpj:46202808000152","name":"ANA PAULA NUTRICIONISTA","g":4,"cnpj":"46.202.808/0001-52","cpf":"068.100.994-25","cod":"917.320.512.608","ie":"ISENTO","contato":"ANA PAULA","relat":"PREF.","envio":"ZAP ANA PAULA"},{"id":"cnpj:12978909000106","name":"CAVALCANTE RORIZ","g":4,"cnpj":"12.978.909/0001-06","cpf":"087.244.714-61","cod":"130.783.543.446","ie":"ISENTO","contato":"JULIANA/ADRIAN","relat":"PREF.","envio":"ZAP RORIZ CENTER"},{"id":"cnpj:28722654000148","name":"CARMEANDREIA","g":4,"cnpj":"28.722.654/0001-48","cpf":"013.013.924-64","ie":"0739484-54"},{"id":"cnpj:46483507000144","name":"D P LED MIDIA LTDA","g":4,"cnpj":"46.483.507/0001-44","cpf":"078.131.344-94","cod":"600.869.963.679","ie":"ISENTO","contato":"ZAP DP LED","relat":"PREF.","envio":"ZAP DP LED"},{"id":"cnpj:46483507000225","name":"D P LED MIDIA FILIAL","g":4,"cnpj":"46.483.507/0002-25","ie":"ISENTO","contato":"ZAP DP LED","relat":"PREF.","envio":"ZAP DP LED"},{"id":"cnpj:52506598000199","name":"EDSON R.B","g":4,"cnpj":"52.506.598/0001-99","cpf":"748.146.484-72","cod":"11.129.741.563","contato":"EDSON"},{"id":"cnpj:24463995000195","name":"FERNANDO FERRAZ","g":4,"cnpj":"24.463.995/0001-95","cpf":"042.019.024-47","cod":"604.171.739.331","ie":"ISENTO","contato":"FERNANDO"},{"id":"cnpj:53459127000130","name":"LUCAS VINICIUS PEREIRA","g":4,"cnpj":"53.459.127/0001-30","cpf":"049.753.113-56","cod":"774.474.165.284","ie":"ISENTO","contato":"DR LUCAS","envio":"ZAP DR LUCAS"},{"id":"cnpj:35446905000174","name":"MARIA DO CARMO","g":4,"cnpj":"35.446.905/0001-74","cpf":"018.725.574-14","cod":"696.368.450.240","ie":"ISENTO","contato":"M. DO CARMO","relat":"PREF.","envio":"ZAP DO CARMO"},{"id":"cnpj:20422060000100","name":"RONIEDSON","g":4,"cnpj":"20.422.060/0001-00","cpf":"008.429.194-06","ie":"0580458-21","contato":"RONI","relat":"PREF E EMAIL","envio":"ZAP RONI"},{"id":"cnpj:24564759000165","name":"AGROAVICOLA","g":5,"cnpj":"24.564.759/0001-65","cpf":"310.864.204-97","cod":"019.471.783.569","ie":"0159510-57","contato":"CLÉA","relat":"EMAIL","envio":"ZAP CLÉA"},{"id":"cnpj:08923992000130","name":"CICERO MATIAS","g":5,"cnpj":"08.923.992/0001-30","cpf":"055.999.164-99","cod":"076.754.770.715","ie":"0326876-48","contato":"ZAP CLEUDO","relat":"CLEUDO","envio":"ZAP CLEUDO"},{"id":"cnpj:19670438000105","name":"COMPARTILHAR NA REDE","g":5,"cnpj":"19.670.438/0001-05","cpf":"920.944.304-72","cod":"489.588.299.839","ie":"0563925-59"},{"id":"cnpj:58103731000142","name":"DANIELA TURBANO (ANDRE B","g":5,"cnpj":"58.103.731/0001-42","cpf":"129.708.174-97","cod":"345.857.756.507","ie":"1208279-13","contato":"ANDRE BORDADOS"},{"id":"cnpj:20954800000159","name":"DONABELLA","g":5,"cnpj":"20.954.800/0001-59","cpf":"284.907.744-91","cod":"9.737.661.379","ie":"0590024-76","relat":"SOFTCOM","envio":"ZAP NADIA"},{"id":"cnpj:02530264000182","name":"EDMILSON","g":5,"cnpj":"02.530.264/0001-82","cpf":"418.678.904-53","ie":"024755702","contato":"EDMILSON","relat":"WILLIAM","envio":"ZAP EDMILSON"},{"id":"cnpj:11350402000132","name":"FEDS","g":5,"cnpj":"11.350.402/0001-32","cpf":"065.943.104-10","cod":"533.554.321.440","ie":"0070121-10","contato":"SEU CHIQUINHO","relat":"EMAIL","envio":"ZAP INACIA"},{"id":"cnpj:08726247000100","name":"FRANCISCO ALENCAR","g":5,"cnpj":"08.726.247/0001-00","cpf":"039.031.744-67","cod":"144.069.122.430","ie":"0348773-39","contato":"PEDRO","relat":"EMAIL","envio":"ZAP PEDRO"},{"id":"cnpj:21925295000187","name":"HAGEANYA","g":5,"cnpj":"21.925.295/0001-87","cpf":"077.522.874-58","cod":"017.005.744.404","ie":"0612587-50","contato":"GABY MODAS","relat":"GDOORWEB","envio":"EMAIL"},{"id":"cnpj:10274987000196","name":"ISANDRA","g":5,"cnpj":"10.274.987/0001-96","cpf":"046.167.214-67","cod":"294.403.331.717","ie":"0369369-44","contato":"ROSA","relat":"EMAIL","envio":"EMAIL"},{"id":"cnpj:19934466000192","name":"JOAO PAULO VERDEJANTE","g":5,"cnpj":"19.934.466/0001-92","cpf":"066.830.234-84","cod":"405.684.392.377","ie":"0570524-09","contato":"JOAO PAULO"},{"id":"cnpj:45285471000121","name":"LINHARES GAS","g":5,"cnpj":"45.285.471/0001-21","cpf":"212.084.254-04","cod":"046.961.980.385","ie":"1022677-07","contato":"BRAULIO","relat":"EMAIL","envio":"ZAP BRAULIO"},{"id":"cnpj:61547993000100","name":"LINHARES GAS SALGUEIRO","g":5,"cnpj":"61.547.993/0001-00","cpf":"071.796.074-95","ie":"1259164-50","contato":"DIEGO","envio":"ZAP DIEGO"},{"id":"cnpj:28939830000106","name":"RENATO DE SOUSA LIMA","g":5,"cnpj":"28.939.830/0001-06","cpf":"087.717.544-66","cod":"496.192.492.465","ie":"0743993-81","contato":"RENATO","relat":"GDOORWEB","envio":"ZAP RENATO"},{"id":"cnpj:46931988000103","name":"RORIZ \u0026 OLIVEIRA OTICA","g":5,"cnpj":"46.931.988/0001-03","cpf":"587.816.094-34","cod":"774.474.862.699","ie":"1048516-35","contato":"ROLISSON","relat":"WILLIAM","envio":"PROTOCOLO"},{"id":"cnpj:02518958000102","name":"SALGUEIRO CENTER","g":5,"cnpj":"02.518.958/0001-02","cpf":"046.167.214-67","cod":"754.009.639.031","ie":"0247151-58","contato":"ROSA","relat":"EMAIL","envio":"EMAIL"},{"id":"cnpj:58956075000120","name":"TIAGO OLIVEIRA","g":5,"cnpj":"58.956.075/0001-20","cpf":"116.439.334-00","ie":"1222100-77","contato":"TIAGO OLIVEIRA","relat":"EMAIL","envio":"ZAP TIAGO"},{"id":"cnpj:57205667000148","name":"VICTOR ALEXANDRE","g":5,"cnpj":"57.205.667/0001-48","cpf":"094.119.234-29","cod":"536.934.332.963","ie":"1195254-70","contato":"VITOR ALEXANDRE"}]; // EMPRESAS-BASE
 function clean(list,src){
   if(!Array.isArray(list))return null;
   const out=[],seen=new Set();
@@ -158,6 +151,8 @@ function load(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.is
 const baseHash=s=>hash(JSON.stringify([s.name,s.g,s.dir||'',...FIELDS.map(f=>s[f[0]]||'')]));
 function applyBase(){
   const done=D.base||(D.base={}),ids=new Set();let add=0,upd=0,del=0,changed=false;
+  // versão 1.6: a senha saiu dos dados; as empresas que já estavam em dia continuam em dia
+  if(D.v===4)BASE.forEach(s=>{if(s.id in done)done[s.id]=baseHash(s)});
   for(const s of BASE){
     ids.add(s.id);const h=baseHash(s);if(done[s.id]===h)continue;
     changed=true;
@@ -178,34 +173,37 @@ function applyBase(){
 let D=load(),isNew=false;
 if(!D){D={companies:[]};isNew=true}
 const baseRes=applyBase();
-if(isNew||baseRes.changed||D.v!==4)save();
-function save(){D.v=4;D.savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(D));return true}catch(e){toast('Não foi possível salvar neste navegador.');return false}}
+if(isNew||baseRes.changed||D.v!==5)save();
+function save(){D.v=5;D.savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(D));return true}catch(e){toast('Não foi possível salvar neste navegador.');return false}}
 
 /* ---- tabela ---- */
-const gSel=new Set();let q='';
 function matches(c){
-  if(gSel.size&&!gSel.has(c.g))return false;
+  if(gSel&&c.g!==gSel)return false;
   if(!q)return true;
-  const hay=norm([c.name,c.cnpj,c.cpf,c.cod,c.ie,c.contato,c.relat,c.envio].join(' '));
+  const hay=norm([c.name,...FIELDS.map(f=>c[f[0]])].join(' '));
   if(norm(q).split(/\s+/).every(w=>hay.includes(w)))return true;
   const qd=digits(q);
   return qd.length>=3&&/^[\d.\-\/\s]+$/.test(q)&&[c.cnpj,c.cpf,c.cod,c.ie].some(v=>digits(v).includes(qd))}
-function renderChips(){
+function renderGroups(){
   const n={};D.companies.forEach(c=>n[c.g]=(n[c.g]||0)+1);
-  $('chips').innerHTML=GS.map(g=>'<button class="chip" data-g="'+g+'" aria-pressed="'+gSel.has(g)+'">'+G[g]+' <small>'+(n[g]||0)+'</small></button>').join('')}
+  if(gSel&&!n[gSel])gSel=0;
+  $('grp').innerHTML='<option value="0">Todos os grupos ('+D.companies.length+')</option>'
+    +GS.filter(g=>n[g]).map(g=>'<option value="'+g+'">'+GL[g]+' ('+n[g]+')</option>').join('');
+  $('grp').value=String(gSel)}
 function render(){
   const L=D.companies,w=$('w');
   $('ct').textContent=L.length+(L.length===1?' empresa':' empresas');
-  renderChips();
-  if(!L.length){w.innerHTML='<div class="empty"><p><b>Nenhuma empresa cadastrada neste navegador.</b></p><div class="ea"><button class="btn pri" data-act="new">+ Nova empresa</button></div></div>';return}
+  renderGroups();
+  if(!L.length){w.innerHTML='<div class="empty"><p>Nenhuma empresa na lista.</p><button class="btn pri" data-act="new">+ Nova empresa</button></div>';return}
   const rows=L.map((c,i)=>[c,i]).filter(([c])=>matches(c));
-  if(!rows.length){w.innerHTML='<div class="empty">Nenhuma empresa encontrada.</div>';return}
-  let h='<table><thead><tr><th>Empresa</th>'+FIELDS.map(f=>'<th>'+f[1]+'</th>').join('')+'</tr></thead><tbody>',last=0;
+  if(!rows.length){w.innerHTML='<div class="empty"><p>Nenhuma empresa encontrada.</p></div>';return}
+  const cnt={};rows.forEach(([c])=>cnt[c.g]=(cnt[c.g]||0)+1);
+  let h='<table><thead><tr><th>Empresa</th>'+COLS.map(f=>'<th>'+f[1]+'</th>').join('')+'</tr></thead><tbody>',last=0;
   rows.forEach(([c,i])=>{
-    if(c.g!==last){last=c.g;h+='<tr class="gr"><td colspan="9">'+GL[c.g]+'</td></tr>'}
-    h+='<tr data-i="'+i+'"'+(i===popI?' class="sel"':'')+'><td class="nm"><button class="co" data-i="'+i+'" title="Abrir cópia rápida">'+esc(c.name)+'</button></td>';
-    FIELDS.forEach(([k,l])=>{const v=c[k];
-      h+=v?'<td class="cp'+(k==='senha'?' pw':'')+'" data-i="'+i+'" data-k="'+k+'" title="Clique para copiar '+l+'">'+(k==='senha'?'••••••':esc(v))+'</td>':'<td class="em">—</td>'});
+    if(c.g!==last){last=c.g;h+='<tr class="gr"><td colspan="'+(COLS.length+1)+'">'+GL[c.g]+' <span>· '+cnt[c.g]+'</span></td></tr>'}
+    h+='<tr data-i="'+i+'"'+(i===popI?' class="sel"':'')+'><td><button class="co" data-i="'+i+'" title="Ver todos os dados">'+esc(c.name)+'</button></td>';
+    COLS.forEach(([k,l])=>{const v=c[k];
+      h+=v?'<td class="cp" data-i="'+i+'" data-k="'+k+'" title="Clique para copiar '+l+'">'+esc(v)+'</td>':'<td class="em">—</td>'});
     h+='</tr>'});
   w.innerHTML=h+'</tbody></table>';
   if(popI>=0){popAnchor=w.querySelector('button.co[data-i="'+popI+'"]');if(!popAnchor)closePop(false)}}
@@ -219,13 +217,14 @@ async function copyVal(c,k,raw){
   const f=FIELDS.find(x=>x[0]===k);let v=c[k];if(!v)return false;
   if(f[2]&&!raw){const d=digits(v);if(d)v=d}
   const ok=await copyText(v);
-  toast(ok?(k==='senha'?'Copiado: senha de '+c.name:'Copiado: '+f[1]+' '+v):'Não foi possível copiar. Selecione e use Ctrl+C.');
+  toast(ok?'Copiado: '+f[1]+' '+v:'Não foi possível copiar. Selecione o texto e use Ctrl+C.');
   return ok}
-function flash(el){if(!el)return;el.classList.add('ok');setTimeout(()=>el.classList.remove('ok'),900)}
+function flash(el){if(!el)return;el.classList.add('ok');const t=el.querySelector('.cta');if(t)t.textContent='copiado ✓';
+  setTimeout(()=>{el.classList.remove('ok');if(t)t.textContent='copiar'},900)}
 async function copyAll(c){
   const L=[c.name];[['cnpj','CNPJ'],['cpf','CPF'],['ie','Inscrição estadual'],['contato','Contato']].forEach(([k,l])=>{if(c[k])L.push(l+': '+c[k])});
   const ok=await copyText(L.join('\r\n'));
-  toast(ok?'Copiado: nome, CNPJ, CPF, inscrição e contato (sem senha e sem código de acesso)':'Não foi possível copiar.')}
+  toast(ok?'Copiado: nome, CNPJ, CPF, inscrição e contato':'Não foi possível copiar.')}
 
 $('w').addEventListener('click',async e=>{
   if(e.target.closest('[data-act=new]')){editCo(-1);return}
@@ -237,18 +236,14 @@ $('w').addEventListener('keydown',e=>{
   const bs=[...$('w').querySelectorAll('button.co')],j=bs.indexOf(b)+(e.key==='ArrowDown'?1:-1);
   if(j<0)$('q').focus();else if(bs[j])bs[j].focus()});
 
-/* ---- popup de cópia rápida ---- */
-// O botão "Abrir pasta" foi retirado na versão 1.5. O nome da pasta de cada empresa (campo dir)
-// continua guardado na lista, para a função poder voltar depois.
+/* ---- cartão da empresa ---- */
 function popHTML(c){
   return '<div class="ph"><div><h2 id="popT">'+esc(c.name)+'</h2><div class="g">'+GL[c.g]+'</div></div><button class="x" data-a="close" aria-label="Fechar" title="Fechar (Esc)">✕</button></div>'
-  +'<div class="fl">'+FIELDS.map(([k,l,dg],n)=>{const v=c[k],pw=k==='senha';
-    const shown=!v?'—':(pw&&!showPw?'••••••':esc(v));
-    const aux=v&&dg&&digits(v)&&digits(v)!==v?'<button class="ax" data-raw="'+k+'" title="Copiar como está escrito, com pontos e traços">com pontos</button>'
-      :(pw&&v?'<button class="ax" data-a="eye" aria-pressed="'+showPw+'">'+(showPw?'ocultar':'mostrar')+'</button>':'');
-    return '<div class="fr"><button class="fv'+(pw?' pw':'')+'" data-k="'+k+'"'+(v?'':' disabled')+' aria-label="Copiar '+l+'"><span class="n">'+(n+1)+'</span><span class="l">'+l+'</span><span class="val">'+shown+'</span></button>'+aux+'</div>'}).join('')+'</div>'
-  +'<div class="pf"><button class="btn pri" data-a="all" title="Nome, CNPJ, CPF, inscrição e contato">Copiar tudo <kbd>T</kbd></button><button class="btn" data-a="edit">Editar <kbd>E</kbd></button></div>'
-  +'<div class="hint">Teclas <kbd>1</kbd>–<kbd>8</kbd> copiam o dado · <kbd>Esc</kbd> fecha · a janela fica aberta para copiar vários dados</div>'}
+  +'<div class="fl">'+FIELDS.map(([k,l,dg])=>{const v=c[k];
+    const aux=v&&dg&&digits(v)&&digits(v)!==v?'<button class="ax" data-raw="'+k+'" title="Copiar como está escrito, com pontos e traços">com pontos</button>':'<span></span>';
+    return '<div class="fr"><button class="fv" data-k="'+k+'"'+(v?'':' disabled')+' aria-label="Copiar '+l+'"><span class="l">'+l+'</span><span class="val">'+(v?esc(v):'—')+'</span>'+(v?'<span class="cta">copiar</span>':'')+'</button>'+aux+'</div>'}).join('')+'</div>'
+  +'<div class="pf"><button class="btn pri" data-a="all" title="Nome, CNPJ, CPF, inscrição e contato">Copiar tudo</button><button class="btn" data-a="edit">Editar</button></div>'
+  +'<div class="hint">Clique em um dado para copiar. CNPJ, CPF, inscrição e código saem só com os números.</div>'}
 function placePop(){
   const p=$('pop');if(popI<0||!popAnchor)return;
   const r=popAnchor.getBoundingClientRect();
@@ -260,7 +255,7 @@ function placePop(){
 function markSel(){document.querySelectorAll('#w tr.sel').forEach(t=>t.classList.remove('sel'));
   if(popI>=0){const t=document.querySelector('#w tr[data-i="'+popI+'"]');if(t)t.classList.add('sel')}}
 function openPop(i,anchor){
-  popI=i;popAnchor=anchor;showPw=false;
+  popI=i;popAnchor=anchor;
   const p=$('pop');p.innerHTML=popHTML(D.companies[i]);p.setAttribute('aria-labelledby','popT');p.hidden=false;
   placePop();markSel();
   (p.querySelector('.fv:not([disabled])')||p.querySelector('[data-a=close]')).focus({preventScroll:true})}
@@ -276,37 +271,38 @@ $('pop').addEventListener('click',e=>{
   const a=e.target.closest('[data-a]');if(!a)return;const c=D.companies[popI];
   if(a.dataset.a==='close')closePop(true);
   else if(a.dataset.a==='all')copyAll(c);
-  else if(a.dataset.a==='edit'){const i=popI;closePop(false);editCo(i)}
-  else if(a.dataset.a==='eye'){showPw=!showPw;$('pop').innerHTML=popHTML(c);$('pop').querySelector('[data-a=eye]').focus()}});
+  else if(a.dataset.a==='edit'){const i=popI;closePop(false);editCo(i)}});
 document.addEventListener('mousedown',e=>{if(popI>=0&&!(e.target instanceof Element&&e.target.closest('#pop,#dlg')))closePop(false)});
 addEventListener('resize',placePop);
 document.addEventListener('scroll',placePop,true);
+// atalhos (continuam funcionando, sem aparecer na tela): 1 a 7 copiam o dado da linha, T copia tudo, E edita, Esc fecha
 document.addEventListener('keydown',e=>{
   if($('dlg').open)return;
   if(popI>=0){
     const p=$('pop');
     if(e.key==='Escape'){e.preventDefault();closePop(true);return}
-    if(e.key==='Tab'){const bs=[...p.querySelectorAll('button:not([disabled]),a[href]')],f=bs[0],l=bs[bs.length-1];
+    if(e.key==='Tab'){const bs=[...p.querySelectorAll('button:not([disabled])')],f=bs[0],l=bs[bs.length-1];
       if(!p.contains(document.activeElement)){e.preventDefault();f.focus()}
       else if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}
       else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}return}
-    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const bs=[...p.querySelectorAll('button:not([disabled]),a[href]')],i=bs.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const bs=[...p.querySelectorAll('button:not([disabled])')],i=bs.indexOf(document.activeElement);
       bs[(i<0?0:i+(e.key==='ArrowDown'?1:bs.length-1))%bs.length].focus();return}
     if(e.ctrlKey||e.metaKey||e.altKey)return;
-    const n=/^[1-8]$/.test(e.key)?+e.key:0;
+    const n=/^\d$/.test(e.key)&&+e.key>=1&&+e.key<=FIELDS.length?+e.key:0;
     if(n){e.preventDefault();const k=FIELDS[n-1][0],b=p.querySelector('.fv[data-k="'+k+'"]');if(b&&!b.disabled){b.focus();copyFromPop(k,false)}else toast(FIELDS[n-1][1]+': sem dado cadastrado');return}
     const kk=e.key.toLowerCase();
     if(kk==='t'){e.preventDefault();copyAll(D.companies[popI])}
-    else if(kk==='e'){e.preventDefault();const i=popI;closePop(false);editCo(i)}    return}
+    else if(kk==='e'){e.preventDefault();const i=popI;closePop(false);editCo(i)}
+    return}
   if(e.key==='/'&&!e.target.closest('input,textarea,select')){e.preventDefault();$('q').focus();$('q').select()}});
 
-/* ---- busca e filtros ---- */
+/* ---- busca e grupo ---- */
 $('q').oninput=e=>{q=e.target.value.trim();render()};
 $('q').addEventListener('keydown',e=>{
   if(e.key!=='Enter'&&e.key!=='ArrowDown')return;
   const b=$('w').querySelector('button.co');if(!b)return;e.preventDefault();
   e.key==='Enter'?openPop(+b.dataset.i,b):b.focus()});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=+b.dataset.g;gSel.has(g)?gSel.delete(g):gSel.add(g);render()});
+$('grp').onchange=e=>{gSel=+e.target.value;closePop(false);render()};
 
 /* ---- cadastro ---- */
 function modal(title,body,ok,extra){return new Promise(res=>{const d=$('dlg');
@@ -329,12 +325,13 @@ async function editCo(i,draft){
   if(r.val==='del'){
     const d=await modal('Excluir empresa','<p>Excluir <b>'+esc(orig.name)+'</b> desta lista? A exclusão vale só neste navegador.</p>','Excluir');
     if(!d)return;D.companies.splice(i,1);save();render();toast('Empresa excluída');return}
-  const co={name:(r.f.name||'').trim(),g:+r.f.g||5,dir:i<0?'':(orig.dir||'')};// o nome da pasta não aparece mais, mas é mantido
+  const co={name:(r.f.name||'').trim(),g:+r.f.g||5,dir:i<0?'':(orig.dir||'')};// o nome da pasta não aparece, mas é mantido
   FIELDS.forEach(([k])=>co[k]=(r.f[k]||'').trim());
   co.src=i<0?'':(orig.src||'');if(orig.sid)co.sid=orig.sid;
   let err='';
   if(!co.name)err='Informe o nome da empresa.';
-  else if(D.companies.some((x,j)=>j!==i&&x.name.toLowerCase()===co.name.toLowerCase()))err='Já existe uma empresa com esse nome.';  if(err){toast(err);editCo(i,co);return}
+  else if(D.companies.some((x,j)=>j!==i&&x.name.toLowerCase()===co.name.toLowerCase()))err='Já existe uma empresa com esse nome.';
+  if(err){toast(err);editCo(i,co);return}
   if(i<0)D.companies.push(co);else D.companies[i]=co;
   sortCos(D.companies);save();render();toast(i<0?'Empresa adicionada':'Empresa atualizada')}
 $('addCo').onclick=()=>editCo(-1);
